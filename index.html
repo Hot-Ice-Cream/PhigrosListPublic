@@ -100,11 +100,11 @@ h2 .hint{font-size:13px;color:var(--dim);font-weight:400;margin-left:8px}
 .dtag.EZ{background:var(--ez)}.dtag.HD{background:var(--hd)}.dtag.IN{background:var(--in)}.dtag.AT{background:var(--at);color:#fff}
 .packdetail-song{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:52px 1fr;gap:12px}
 .packdetail-song img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#232c49}
-.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 @media(max-width:560px){.cells{grid-template-columns:repeat(2,1fr)}}
-.cell{background:var(--panel2);border-radius:9px;padding:7px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+.cell{background:var(--panel2);border-radius:9px;padding:7px 9px;font-size:13px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
 .cell .cl{font-weight:800;font-size:12px}
-.cell .cv{float:right;font-weight:700}
+.cell .cv{font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .cell .cv.phi{color:var(--gold)}
 .cell .cv.none{color:var(--dim);font-weight:400}
 .cell.miss{outline:1px solid rgba(255,209,96,.45)}
@@ -381,7 +381,8 @@ h2 .hint{display:block;margin-left:0;margin-top:2px}
 .pack-row.dragging{cursor:grabbing;user-select:none}
 .pack-row.dragging .pack{pointer-events:none}
 
-.phitag{display:inline-block;padding:0 10px;font-weight:900;color:#14100a;background:linear-gradient(120deg,#ffe89a,var(--gold) 55%,#eaa83c);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);vertical-align:1px;text-shadow:none}
+.phitag{display:inline-flex;align-items:center;justify-content:center;padding:2px 9px;line-height:1;color:#14100a;background:linear-gradient(120deg,#ffe89a,var(--gold) 55%,#eaa83c);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);vertical-align:middle;text-shadow:none}
+.phitag svg{display:block}
 /* B30 personal banner */
 .pbanner{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:10px 0 4px;padding:16px 30px;background:linear-gradient(112deg,#1d2745,#141b30 60%,#10182c);clip-path:polygon(var(--slant) 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
 #playerName{background:transparent;border:0;border-bottom:2px dashed #3a4a7a;color:#fff;font:inherit;font-size:28px;font-weight:900;font-style:italic;padding:0 2px 3px;width:min(340px,72vw);outline:none}
@@ -796,7 +797,7 @@ function bcard(c,rank){
   return '<div class="bcard">'+(u?'<img src="'+u+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
   '<div class="in"><span class="rank">'+rank+'</span><span class="dtag bdiff '+c.diff+'">'+c.diff+' '+fmt(c.constant,1)+'</span><div class="bt">'+esc(dispTitle(c.title))+'</div>'+
   '<div class="brks"><small>RKS</small>'+fmt(c.rks,3)+'</div>'+
-  '<div class="bm">ACC '+fmt(c.acc)+'%'+(c.phi?' <span class="phitag">φ</span>':(c.fc?' <span class="fctag">FC</span>':""))+'</div></div></div>';
+  '<div class="bm">ACC '+fmt(c.acc)+'%'+(c.phi?' <span class="phitag"><svg viewBox="0 0 12 16" width="9" height="12" aria-hidden="true"><circle cx="6" cy="8" r="3.4" fill="none" stroke="#14100a" stroke-width="1.9"/><path d="M6 .8v14.4" stroke="#14100a" stroke-width="1.9" stroke-linecap="round"/></svg></span>':(c.fc?' <span class="fctag">FC</span>':""))+'</div></div></div>';
 }
 
 function packDiffBar(){
@@ -845,7 +846,7 @@ function viewPackDetail(pid){
     return '<div class="packdetail-song">'+imgTag(s.title)+'<div><div style="font-weight:700">'+esc(dispTitle(s.title))+'</div>'+
     '<div class="cells">'+DIFFS.map(function(d){
       var c=s.cs[d];if(!c)return '<div class="cell nodiff"><span class="cv none">'+L("無此難度","No chart")+'</span></div>';
-      var v=c.phi?'<span class="cv phi">φ</span>':c.played?'<span class="cv">'+fmt(c.acc)+(c.fc?' <span class="fctag">FC</span>':"")+'</span>':'<span class="cv none">'+L("未記錄","Not recorded")+'</span>';
+      var v=c.phi?'<span class="cv phi">100.00% <span class="phitag"><svg viewBox="0 0 12 16" width="9" height="12" aria-hidden="true"><circle cx="6" cy="8" r="3.4" fill="none" stroke="#14100a" stroke-width="1.9"/><path d="M6 .8v14.4" stroke="#14100a" stroke-width="1.9" stroke-linecap="round"/></svg></span></span>':c.played?'<span class="cv">'+fmt(c.acc)+(c.fc?' <span class="fctag">FC</span>':"")+'</span>':'<span class="cv none">'+L("未記錄","Not recorded")+'</span>';
       return '<div class="cell'+(c.played&&!c.phi?" miss":"")+'"><span class="cl" style="color:'+DCOLOR[d]+'">'+d+' '+fmt(c.constant,1)+'</span>'+v+'</div>';
     }).join("")+'</div></div></div>';
   }).join("");
@@ -1064,7 +1065,7 @@ function viewPush(){
       if(gainP>0)flags.push(L("進 Phi 區","Enters Phi Zone"));
       if(!inB27[c.title+"|"+c.diff]&&c.constant>r.threshold)flags.push(L("進 B27","Enters B27"));
       if(newTotal>=nextDisplay-0.005)flags.push(L("推到 ","Reaches ")+nextDisplay.toFixed(2));
-      return '<tr><td>'+esc(dispTitle(c.title))+' <span class="dtag '+c.diff+'">'+c.diff+'</span>'+(c.phi?' <span class="phitag">φ</span>':c.fc?' <span class="fctag">FC</span>':"")+'</td>'+
+      return '<tr><td>'+esc(dispTitle(c.title))+' <span class="dtag '+c.diff+'">'+c.diff+'</span>'+(c.phi?' <span class="phitag"><svg viewBox="0 0 12 16" width="9" height="12" aria-hidden="true"><circle cx="6" cy="8" r="3.4" fill="none" stroke="#14100a" stroke-width="1.9"/><path d="M6 .8v14.4" stroke="#14100a" stroke-width="1.9" stroke-linecap="round"/></svg></span>':c.fc?' <span class="fctag">FC</span>':"")+'</td>'+
       '<td class="num">'+fmt(c.constant,1)+'</td><td class="num">'+fmt(c.acc)+'</td>'+
       '<td class="num hide-m">'+fmt(100-c.acc)+'</td><td class="num">'+fmt(newTotal)+L("（+"," (+")+fmt(newTotal-r.total,3)+L("）",")")+'</td>'+
       '<td class="flag">'+flags.join(" · ")+'</td></tr>';
